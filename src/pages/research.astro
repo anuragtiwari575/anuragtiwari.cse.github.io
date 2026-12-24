@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PubLinks from "../components/PubLinks.astro";
 import { publications, themes } from "../data/publications.js";
 import { research } from "../data/site.js";
 import { url, linkFor } from "../lib.js";
@@ -19,7 +20,7 @@ const items = research.map((r) => ({ ...r, title: themes[r.key], papers: publica
           <p>{r.text}</p>
           <ul class="theme-papers">
             {r.papers.map((p) => (
-              <li><a href={linkFor(p)}>{p.title}</a> <span class="venue-year">{p.status === "accepted" ? "accepted, " : ""}{p.year}</span></li>
+              <li><a href={linkFor(p)}>{p.title}</a> <span class="venue-year">{p.status === "accepted" ? "accepted, " : ""}{p.year}</span>{p.award && <span class="tag award">{p.award}</span>}<PubLinks p={p} /></li>
             ))}
           </ul>
         </article>

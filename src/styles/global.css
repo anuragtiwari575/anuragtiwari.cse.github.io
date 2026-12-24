@@ -135,6 +135,7 @@ p { margin: 0; }
 .pub-authors strong { color: var(--ink); font-weight: 700; }
 .pub-venue { font-size: 13px; font-style: italic; color: var(--muted); }
 .tag { font: 400 11px/1 var(--sans); font-style: normal; color: var(--signal); background: #E1EFE9; border-radius: 3px; padding: 4px 7px; margin-left: 10px; vertical-align: 2px; white-space: nowrap; }
+.tag.award { color: #7A4B00; background: #FBEBC8; }
 
 /* Background */
 .what { font-weight: 700; }

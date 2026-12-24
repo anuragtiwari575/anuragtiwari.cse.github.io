@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PubLinks from "../../components/PubLinks.astro";
 import { publications, themes } from "../../data/publications.js";
 
 const scholarSearch = (t) => `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${t}"`)}`;
@@ -41,15 +42,9 @@ const byYear = years.map((y) => ({ year: y, items: publications.filter((p) => p.
               <div>
                 <a class="pub-title" href={p.doi ? `https://doi.org/${p.doi}` : (p.pdf || scholarSearch(p.title))}>{p.title}</a>
                 <p class="pub-authors" set:html={bold(p.authors)} />
-                <p class="pub-venue">{p.venue}{p.status === "accepted" && <span class="tag">Accepted</span>}</p>
+                <p class="pub-venue">{p.venue}{p.status === "accepted" && <span class="tag">Accepted</span>}{p.award && <span class="tag award">{p.award}</span>}</p>
                 <p class="pub-meta">{p.type}, {themes[p.theme]}</p>
-                {(p.code || p.pdf || p.doi) && (
-                  <p class="pub-links">
-                    {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
-                    {p.pdf && <a href={p.pdf}>PDF</a>}
-                    {p.code && <a href={p.code}>Code</a>}
-                  </p>
-                )}
+                <PubLinks p={p} />
               </div>
             </li>
           ))}

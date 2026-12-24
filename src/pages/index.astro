@@ -4,6 +4,7 @@ import { publications } from "../data/publications.js";
 import { news } from "../data/news.js";
 import { profile, bio, focus, openScience } from "../data/site.js";
 import { url, linkFor, boldAuthor } from "../lib.js";
+import PubLinks from "../components/PubLinks.astro";
 import Recruiting from "../components/Recruiting.astro";
 
 const latest = news.slice(0, 3);
@@ -72,7 +73,8 @@ const selected = publications.filter((p) => p.featured).slice(0, 5);
           <div>
             <a class="pub-title" href={linkFor(p)}>{p.title}</a>
             <p class="pub-authors" set:html={boldAuthor(p.authors)} />
-            <p class="pub-venue">{p.venue}{p.status === "accepted" && <span class="tag">Accepted</span>}</p>
+            <p class="pub-venue">{p.venue}{p.status === "accepted" && <span class="tag">Accepted</span>}{p.award && <span class="tag award">{p.award}</span>}</p>
+            <PubLinks p={p} />
           </div>
         </li>
       ))}

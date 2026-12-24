@@ -3,19 +3,25 @@
 // status:  "published" | "accepted"
 // theme:   "signals" | "evaluation" | "optimization" | "imaging" | "biology" | "other"
 // featured: shown in "Selected publications" on the homepage
-// Add doi / pdf / code fields to any entry and the links appear automatically.
+// Add doi / pdf / slides / code fields to any entry and the links appear automatically.
+// slides: a file in public/, e.g. "files/my-talk.pdf". award: shown as a badge next to the venue.
 export const publications = [
   {
     title: "SIA: A subject identifiability auditing framework for detecting patient-level leakage in medical imaging benchmarks",
     authors: "A. Tiwari, S. Tiwari",
     venue: "Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)",
-    year: 2026, type: "Conference paper", status: "accepted", theme: "evaluation", featured: true
+    year: 2026, type: "Conference paper", status: "accepted", theme: "evaluation", featured: true,
+    slides: "files/sia-icvgip2026-slides.pdf",
+    code: "https://github.com/anuragtiwari575/SIA-subject-identifiability-audit"
   },
   {
     title: "PW-STAD: Photon-weighted structure-tensor anisotropic diffusion for sparse-view CT reconstruction",
     authors: "S. Tiwari, M. Khurana, A. Tiwari",
     venue: "Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)",
-    year: 2026, type: "Conference paper", status: "accepted", theme: "imaging", featured: true
+    year: 2026, type: "Conference paper", status: "accepted", theme: "imaging", featured: true,
+    award: "Best Paper Award",
+    slides: "files/pw-stad-icvgip2026-slides.pdf",
+    code: "https://github.com/anuragtiwari575/PW-STAD"
   },
   {
     title: "Learning locally consistent representations for robust inner speech EEG modeling",

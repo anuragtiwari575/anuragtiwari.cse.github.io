@@ -72,6 +72,7 @@ export const skills = [
 ];
 
 export const awards = [
+  "Best Paper Award, ICVGIP 2026, Kolkata, for PW-STAD (with S. Tiwari and M. Khurana)",
   "Best Paper Award, International Conference on Computer, Communication and Computational Sciences, Thailand, 2018",
   "Travel grant, IEEE/RSJ IROS, Macau, 2019",
   "GATE scholarship, 2014 – 2016"
