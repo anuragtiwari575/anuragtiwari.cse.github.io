@@ -8,8 +8,8 @@ export const getStaticPaths = () =>
   teaching.flatMap((t) => t.courses.map((c) => ({ params: { place: t.slug, course: c.code.toLowerCase() }, props: { t, c } })));
 const { t, c } = Astro.props;
 
-// The line for "Unit 3" is the third entry of units in site.js.
-const lineFor = (name) => c.units?.[Number(name.match(/^Unit (\d+)$/i)?.[1]) - 1];
+// The line for "Unit 3" or "Module 3" is the third entry of units in site.js.
+const lineFor = (name) => c.units?.[Number(name.match(/^(?:Unit|Module) (\d+)$/i)?.[1]) - 1];
 const units = unitsFor(t.slug, c.code);
 ---
 <BaseLayout title={`${c.course} (${c.code}) — Anurag Tiwari`} heading={c.course} description={`${c.course} (${c.code}), ${t.name}: slides and practice material by Dr. Anurag Tiwari.`}>

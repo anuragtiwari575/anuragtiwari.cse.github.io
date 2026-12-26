@@ -13,8 +13,8 @@ const encodePart = (part) => encodeURI(part).replace(/[?#]/g, encodeURIComponent
 const sizeLabel = (bytes) =>
   bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
-// "Unit 3 - Regression.pdf" becomes "Regression"
-const titleOf = (name) => basename(name, extname(name)).replace(/^Unit \d+ - /i, "").replace(/_+/g, " ").trim();
+// "Unit 3 - Regression.pdf" and "CSE304 Module 3 - Regression.pdf" become "Regression"
+const titleOf = (name) => basename(name, extname(name)).replace(/^(\S+ )?(Unit|Module) \d+ - /i, "").replace(/_+/g, " ").trim();
 
 const listDir = (dir) =>
   readdirSync(dir, { withFileTypes: true })

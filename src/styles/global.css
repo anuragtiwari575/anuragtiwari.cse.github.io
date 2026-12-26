@@ -181,6 +181,7 @@ p { margin: 0; }
 .crumbs { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
 .crumbs a::after { content: "/"; display: inline-block; margin: 0 8px; color: var(--trace); }
 .cards { list-style: none; padding: 0; margin: 24px 0 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cards.stacked { grid-template-columns: 1fr; }
 .cards li { position: relative; background: #fff; border: 1px solid var(--rule); border-top: 3px solid var(--signal); border-radius: 4px; padding: 16px 18px; }
 .cards li:hover { border-color: var(--signal); }
 .cards h2 { font-size: 17px; font-weight: 700; line-height: 1.3; }

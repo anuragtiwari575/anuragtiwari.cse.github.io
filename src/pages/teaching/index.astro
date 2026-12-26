@@ -9,12 +9,12 @@ import { url } from "../../lib.js";
     {teaching.length === 0 ? (
       <p class="section-intro">Courses will be listed here. <a href={url()}>Go to the homepage</a>.</p>
     ) : (
-      <ul class="cards">
+      <ul class="cards stacked">
         {teaching.map((t) => (
           <li>
             <h2><a href={url(`teaching/${t.slug}/`)}>{t.name}</a></h2>
             <p>{[t.place, t.when].filter(Boolean).join(", ")}</p>
-            <p>{t.courses.map((c) => c.course).join(" · ")}</p>
+            <p>{[...new Set(t.courses.map((c) => c.course))].join(" · ")}</p>
           </li>
         ))}
       </ul>

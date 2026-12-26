@@ -79,11 +79,11 @@ export const awards = [
 ];
 
 // Teaching and Group appear in the menu only once these lists have entries.
-// teaching: one entry per institution, newest first. Pages are made from it:
+// teaching: one entry per institution, in the order shown. Pages are made from it:
 //   /teaching/  ->  /teaching/<slug>/  ->  /teaching/<slug>/<course code>/
 // Institution: slug (used in the address), name, place, when, courses.
-// Course: code and course are required. about: one sentence. units: one line per unit, in order.
-// Files: put them in public/files/teaching/<slug>/<code>/Unit 1/, Unit 2/ and so on. Every file there
+// Course: code and course are required. about: one sentence. units: one line per unit or module, in order.
+// Files: put them in public/files/teaching/<slug>/<code>/Unit 1/, Unit 2/ and so on (or Module 1/). Every file there
 // appears on the course page at the next build. Anything placed there is public.
 export const teaching = [
   {
@@ -156,6 +156,38 @@ export const teaching = [
           "Find groups when nobody gives names",
           "If this, then often that",
           "Many small sums and one bend"
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sau",
+    name: "South Asian University",
+    place: "New Delhi",
+    when: "2026 – now",
+    courses: [
+      {
+        code: "CSE304",
+        course: "Full Stack Development",
+        about: "From the first web page to a complete application: JavaScript, Node.js, databases and deployment.",
+        units: [
+          "How the web works, and how to build pages that people enjoy using",
+          "Waiting without blocking, code in modules, and real data from a server",
+          "Your own server: routes, REST, clean layers, errors, configuration and login",
+          "Data that stay: MySQL, MongoDB, good design, and the way from the form to the disk",
+          "From the first idea to an address that everybody can open"
+        ]
+      },
+      {
+        code: "CSE-504",
+        course: "Full Stack Development",
+        about: "Building web APIs: REST services, databases, authentication and security, documentation and deployment.",
+        units: [
+          "How programs talk to each other",
+          "From an empty folder to a tested API",
+          "From an array in memory to a real database",
+          "Who are you, and may you do this?",
+          "Describe it, pack it, put it online"
         ]
       }
     ]
