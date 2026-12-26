@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { teaching } from "../../data/site.js";
+import { url } from "../../lib.js";
+---
+<BaseLayout title="Teaching — Anurag Tiwari" heading="Teaching" description="Courses taught by Dr. Anurag Tiwari, with slides and practice material.">
+  <p slot="intro">Slides and practice material of my courses. Choose an institution to see its courses.</p>
+  <div class="wrap">
+    {teaching.length === 0 ? (
+      <p class="section-intro">Courses will be listed here. <a href={url()}>Go to the homepage</a>.</p>
+    ) : (
+      <ul class="cards">
+        {teaching.map((t) => (
+          <li>
+            <h2><a href={url(`teaching/${t.slug}/`)}>{t.name}</a></h2>
+            <p>{[t.place, t.when].filter(Boolean).join(", ")}</p>
+            <p>{t.courses.map((c) => c.course).join(" · ")}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

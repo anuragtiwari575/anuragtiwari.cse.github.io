@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import { teaching } from "../../../data/site.js";
+import { unitsFor } from "../../../materials.js";
+
+export const getStaticPaths = () =>
+  teaching.flatMap((t) => t.courses.map((c) => ({ params: { place: t.slug, course: c.code.toLowerCase() }, props: { t, c } })));
+const { t, c } = Astro.props;
+
+// The line for "Unit 3" is the third entry of units in site.js.
+const lineFor = (name) => c.units?.[Number(name.match(/^Unit (\d+)$/i)?.[1]) - 1];
+const units = unitsFor(t.slug, c.code);
+---
+<BaseLayout title={`${c.course} (${c.code}) — Anurag Tiwari`} heading={c.course} description={`${c.course} (${c.code}), ${t.name}: slides and practice material by Dr. Anurag Tiwari.`}>
+  <Crumbs slot="crumbs" trail={[{ label: "Teaching", path: "teaching/" }, { label: t.name, path: `teaching/${t.slug}/` }]} />
+  <p slot="intro">{c.code}{c.about && `. ${c.about}`}</p>
+  <div class="wrap">
+    {units.length === 0 ? (
+      <p class="section-intro">Course material will be added here.</p>
+    ) : (
+      <ol class="timeline units">
+        {units.map((u) => (
+          <li>
+            <span class="when">{u.name}</span>
+            <div>
+              <h2 class="unit-title">{u.title}</h2>
+              {lineFor(u.name) && <p class="where">{lineFor(u.name)}</p>}
+              <ul class="files">
+                {u.files.map((f) => (
+                  <li><a href={f.href}>{f.label}</a> <span class="file-meta">{[f.type, f.size].filter(Boolean).join(", ")}</span></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</BaseLayout>

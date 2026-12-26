@@ -79,20 +79,85 @@ export const awards = [
 ];
 
 // Teaching and Group appear in the menu only once these lists have entries.
-// teaching: one entry per institution, newest first. For each course, only `course` is required.
-//   { course: "Machine Learning", code: "UML501", level: "BTech", when: "2025", link: "https://...", folder: "thapar/UML501" }
-// folder: a folder inside public/files/teaching/. Every file in it is listed on the page at the next build,
-// grouped by subfolder. Anything placed there is public.
+// teaching: one entry per institution, newest first. Pages are made from it:
+//   /teaching/  ->  /teaching/<slug>/  ->  /teaching/<slug>/<course code>/
+// Institution: slug (used in the address), name, place, when, courses.
+// Course: code and course are required. about: one sentence. units: one line per unit, in order.
+// Files: put them in public/files/teaching/<slug>/<code>/Unit 1/, Unit 2/ and so on. Every file there
+// appears on the course page at the next build. Anything placed there is public.
 export const teaching = [
   {
-    where: "Thapar Institute of Engineering and Technology, Patiala",
+    slug: "thapar",
+    name: "Thapar Institute of Engineering and Technology",
+    place: "Patiala",
     when: "2022 – 2026",
     courses: [
-      { course: "Foundation of Data Science", code: "UCS548", folder: "thapar/UCS548" },
-      { course: "Accelerated Data Science", code: "UCS551", folder: "thapar/UCS551" },
-      { course: "Generative AI", code: "UCS748", folder: "thapar/UCS748" },
-      { course: "Speech Processing and Synthesis", code: "UCS749", folder: "thapar/UCS749" },
-      { course: "Machine Learning", code: "UML501", folder: "thapar/UML501" }
+      {
+        code: "UCS548",
+        course: "Foundation of Data Science",
+        about: "Data science with R, from the first line of code to cleaning, charts and larger data.",
+        units: [
+          "From raw facts to decisions that people can trust",
+          "From the first line to your own tested functions",
+          "From a messy file to a table that you can trust",
+          "Charts that are true, clear and worth a second look",
+          "From one correlation to a cluster of machines"
+        ]
+      },
+      {
+        code: "UCS551",
+        course: "Accelerated Data Science",
+        about: "The data science workflow in Python, and how a GPU makes it faster with RAPIDS.",
+        units: [
+          "Fundamentals of data science, GPU acceleration, the RAPIDS framework",
+          "Collecting data, scraping data, popular scraping libraries, data annotation",
+          "ETL, cleaning, OpenRefine and Wrangler, feature selection, PCA",
+          "Linear models, validation, trees, forests, boosting, K-NN, and the GPU",
+          "K-means, trees of groups, density, PCA, t-SNE, UMAP, and how to check the result",
+          "Store graphs, find power laws, centralities, PageRank, explore, and run it on a GPU",
+          "Neuron, perceptron, deep networks, batch norm, tuning, activation, metrics, optimization, regularization"
+        ]
+      },
+      {
+        code: "UCS748",
+        course: "Generative AI",
+        about: "How models write text, draw pictures and work with sound, and how to use and test them.",
+        units: [
+          "What it means, what it can do, and which tools to use",
+          "How a large language model is built, trained and adapted",
+          "From probabilities to good sentences, and how to measure them",
+          "Pictures as sentences: GANs, token models and diffusion, built, tuned and measured",
+          "One system that reads, sees, hears, speaks and draws",
+          "How to say what you want, and how to prove that it works"
+        ]
+      },
+      {
+        code: "UCS749",
+        course: "Speech Processing and Synthesis",
+        about: "Speech recognition, speech applications and synthetic voices, up to a deployed assistant.",
+        units: [
+          "How does a machine hear, understand and answer?",
+          "From statistics to the first neural networks",
+          "From CTC to language models",
+          "Commands, noise, voice activity, speakers",
+          "Text normalisation, mel generators, vocoders",
+          "Jarvis is called Riva now: services, dialog manager, deployment"
+        ]
+      },
+      {
+        code: "UML501",
+        course: "Machine Learning",
+        about: "The main methods of machine learning, from preparing data to neural networks.",
+        units: [
+          "When does a program really learn?",
+          "From a raw file to a table that can teach a model",
+          "Predict a number, and say how sure you are",
+          "Which one is it, and how sure are we?",
+          "Find groups when nobody gives names",
+          "If this, then often that",
+          "Many small sums and one bend"
+        ]
+      }
     ]
   }
 ];

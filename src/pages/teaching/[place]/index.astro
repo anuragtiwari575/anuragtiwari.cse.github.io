@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import { teaching } from "../../../data/site.js";
+import { url } from "../../../lib.js";
+
+export const getStaticPaths = () => teaching.map((t) => ({ params: { place: t.slug }, props: { t } }));
+const { t } = Astro.props;
+---
+<BaseLayout title={`${t.name} — Teaching — Anurag Tiwari`} heading={t.name} description={`Courses taught by Dr. Anurag Tiwari at ${t.name}.`}>
+  <Crumbs slot="crumbs" trail={[{ label: "Teaching", path: "teaching/" }]} />
+  <p slot="intro">{[t.place, t.when].filter(Boolean).join(", ")}</p>
+  <div class="wrap">
+    <ul class="cards">
+      {t.courses.map((c) => (
+        <li>
+          <p class="code">{c.code}</p>
+          <h2><a href={url(`teaching/${t.slug}/${c.code.toLowerCase()}/`)}>{c.course}</a></h2>
+          {c.about && <p>{c.about}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

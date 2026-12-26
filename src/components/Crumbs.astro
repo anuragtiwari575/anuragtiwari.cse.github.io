@@ -1,0 +1,6 @@
+---
+// Links to the pages above this one: [{ label, path }]
+import { url } from "../lib.js";
+const { trail } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb">{trail.map((t) => <a href={url(t.path)}>{t.label}</a>)}</nav>

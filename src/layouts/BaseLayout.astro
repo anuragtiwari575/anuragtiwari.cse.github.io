@@ -23,6 +23,7 @@ const nav = [
 ];
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 const isCurrent = (p) => here === `${base}/${p}` || (p === "" && here === "/");
+const isInside = (p) => p !== "" && here.startsWith(`${base}/${p}`);
 ---
 <!doctype html>
 <html lang="en">
@@ -43,13 +44,14 @@ const isCurrent = (p) => here === `${base}/${p}` || (p === "" && here === "/");
       <div class="wrap header-inner">
         <a class="wordmark" href={url()}>{profile.name}</a>
         <nav aria-label="Main">
-          {nav.map((n) => <a href={url(n.path)} aria-current={isCurrent(n.path) ? "page" : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={url(n.path)} aria-current={isCurrent(n.path) ? "page" : isInside(n.path) ? "true" : undefined}>{n.label}</a>)}
         </nav>
       </div>
     </header>
     <main id="main">
       {heading && (
         <header class="page-head wrap">
+          <slot name="crumbs" />
           <h1>{heading}</h1>
           <slot name="intro" />
         </header>
