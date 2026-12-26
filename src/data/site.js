@@ -79,8 +79,23 @@ export const awards = [
 ];
 
 // Teaching and Group appear in the menu only once these lists have entries.
-// teaching: { course: "Machine Learning", code: "CSE501", level: "MTech", when: "Monsoon 2026", where: "SAU", link: optional }
-export const teaching = [];
+// teaching: one entry per institution, newest first. For each course, only `course` is required.
+//   { course: "Machine Learning", code: "UML501", level: "BTech", when: "2025", link: "https://...", folder: "thapar/UML501" }
+// folder: a folder inside public/files/teaching/. Every file in it is listed on the page at the next build,
+// grouped by subfolder. Anything placed there is public.
+export const teaching = [
+  {
+    where: "Thapar Institute of Engineering and Technology, Patiala",
+    when: "2022 – 2026",
+    courses: [
+      { course: "Foundation of Data Science", code: "UCS548", folder: "thapar/UCS548" },
+      { course: "Accelerated Data Science", code: "UCS551", folder: "thapar/UCS551" },
+      { course: "Generative AI", code: "UCS748", folder: "thapar/UCS748" },
+      { course: "Speech Processing and Synthesis", code: "UCS749", folder: "thapar/UCS749" },
+      { course: "Machine Learning", code: "UML501", folder: "thapar/UML501" }
+    ]
+  }
+];
 // students: { name: "", degree: "PhD", topic: "", since: 2026, status: "current" | "alumni", link: optional }
 export const students = [];
 // PhD recruitment notice on the Home and Contact pages. Set active: false to hide it.
