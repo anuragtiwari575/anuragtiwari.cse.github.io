@@ -20,7 +20,7 @@ export const profile = {
 // Visitor and download counter. Paste the address of the Firebase Realtime Database here, for example
 // "https://my-site-default-rtdb.asia-southeast1.firebasedatabase.app". Setup steps: COUNTER.md.
 // While it is null, nothing is counted and no numbers are shown.
-export const counter = { database: null };
+export const counter = { database: "https://anurag-website-a3285-default-rtdb.asia-southeast1.firebasedatabase.app" };
 
 export const bio = [
   "I am an Assistant Professor in the Department of Computer Science and Engineering at South Asian University, New Delhi. Before joining SAU in May 2026, I taught at Thapar Institute of Engineering and Technology, Patiala, and at VIT Bhopal University.",
