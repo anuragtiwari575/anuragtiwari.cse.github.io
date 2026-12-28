@@ -2,7 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Crumbs from "../../../components/Crumbs.astro";
 import { teaching } from "../../../data/site.js";
-import { courseSlug, courseFolder } from "../../../lib.js";
+import { courseSlug, courseFolder, fileKey } from "../../../lib.js";
 import { unitsFor } from "../../../materials.js";
 
 export const getStaticPaths = () =>
@@ -35,7 +35,7 @@ const units = unitsFor(t.slug, courseFolder(c));
               {lineFor(u.name) && <p class="where">{lineFor(u.name)}</p>}
               <ul class="files">
                 {u.files.map((f) => (
-                  <li><a href={f.href}>{f.label}</a> <span class="file-meta">{[f.type, f.size].filter(Boolean).join(", ")}</span></li>
+                  <li><a href={f.href}>{f.label}</a> <span class="file-meta">{[f.type, f.size].filter(Boolean).join(", ")}</span><span class="file-meta" data-downloads={fileKey(f.href)} hidden></span></li>
                 ))}
               </ul>
             </div>

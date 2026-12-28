@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { base, url } from "../lib.js";
-import { profile, teaching, students } from "../data/site.js";
+import { profile, teaching, students, counter } from "../data/site.js";
 
 const {
   title = "Anurag Tiwari — Machine learning for biological signals and images",
@@ -61,6 +61,7 @@ const isInside = (p) => p !== "" && here.startsWith(`${base}/${p}`);
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <span>{profile.name}, {profile.institution}</span>
+        {counter.database && <span id="site-counter" data-database={counter.database} data-host={Astro.site.hostname} hidden></span>}
         <span>
           <a href={profile.scholar}>Google Scholar</a>
           <a href={profile.orcid}>ORCID</a>
@@ -68,5 +69,6 @@ const isInside = (p) => p !== "" && here.startsWith(`${base}/${p}`);
         </span>
       </div>
     </footer>
+    {counter.database && <script>import "../counter.js";</script>}
   </body>
 </html>

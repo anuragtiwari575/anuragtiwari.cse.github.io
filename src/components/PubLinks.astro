@@ -1,6 +1,6 @@
 ---
 // DOI / PDF / Slides / Code links for one publication. Renders nothing if it has none.
-import { url } from "../lib.js";
+import { url, fileKey } from "../lib.js";
 const { p } = Astro.props;
 ---
 {(p.doi || p.pdf || p.slides || p.code) && (
@@ -8,6 +8,7 @@ const { p } = Astro.props;
     {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
     {p.pdf && <a href={p.pdf}>PDF</a>}
     {p.slides && <a href={url(p.slides)} aria-label={`Slides: ${p.title}`}>Slides</a>}
+    {p.slides && <span class="file-meta" data-downloads={fileKey(url(p.slides))} hidden></span>}
     {p.code && <a href={p.code} aria-label={`Code: ${p.title}`}>Code</a>}
   </p>
 )}

@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "counters": {
+      ".read": true,
+      "visitors": {
+        ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      },
+      "total": {
+        ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      },
+      "files": {
+        "$file": {
+          ".write": "$file.matches(/^[a-z0-9-]+$/) && $file.length <= 200 && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+        }
+      }
+    }
+  }
+}

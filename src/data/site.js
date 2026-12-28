@@ -17,6 +17,11 @@ export const profile = {
   metrics: "Cited 545 times on Google Scholar (June 2026), h-index 9, i10-index 9."
 };
 
+// Visitor and download counter. Paste the address of the Firebase Realtime Database here, for example
+// "https://my-site-default-rtdb.asia-southeast1.firebasedatabase.app". Setup steps: COUNTER.md.
+// While it is null, nothing is counted and no numbers are shown.
+export const counter = { database: null };
+
 export const bio = [
   "I am an Assistant Professor in the Department of Computer Science and Engineering at South Asian University, New Delhi. Before joining SAU in May 2026, I taught at Thapar Institute of Engineering and Technology, Patiala, and at VIT Bhopal University.",
   "I completed my PhD in Computer Science and Engineering at IIT (BHU) Varanasi, where I worked on channel and feature selection for non-invasive brain–computer interfaces. My research now covers sequential modelling of neural time series (EEG, iEEG, sEMG), representation learning, medical imaging (MRI and CT) and multi-omics data.",
