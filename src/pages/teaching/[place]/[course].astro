@@ -2,19 +2,26 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Crumbs from "../../../components/Crumbs.astro";
 import { teaching } from "../../../data/site.js";
+import { courseSlug, courseFolder } from "../../../lib.js";
 import { unitsFor } from "../../../materials.js";
 
 export const getStaticPaths = () =>
-  teaching.flatMap((t) => t.courses.map((c) => ({ params: { place: t.slug, course: c.code.toLowerCase() }, props: { t, c } })));
+  teaching.flatMap((t) => t.courses.map((c) => ({ params: { place: t.slug, course: courseSlug(c) }, props: { t, c } })));
 const { t, c } = Astro.props;
 
-// The line for "Unit 3" or "Module 3" is the third entry of units in site.js.
-const lineFor = (name) => c.units?.[Number(name.match(/^(?:Unit|Module) (\d+)$/i)?.[1]) - 1];
-const units = unitsFor(t.slug, c.code);
+// The line for "Unit 3" or "Module 3" is the third entry of units in site.js; a dated folder is looked up by its name.
+const lineFor = (name) => c.units?.[name] ?? c.units?.[Number(name.match(/^(?:Unit|Module) (\d+)$/i)?.[1]) - 1];
+// A folder named 2026-12-28 is shown as 28 December 2026.
+const labelFor = (name) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(name)
+    ? new Date(name).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : name;
+const fullName = c.code ? `${c.course} (${c.code})` : c.course;
+const units = unitsFor(t.slug, courseFolder(c));
 ---
-<BaseLayout title={`${c.course} (${c.code}) — Anurag Tiwari`} heading={c.course} description={`${c.course} (${c.code}), ${t.name}: slides and practice material by Dr. Anurag Tiwari.`}>
+<BaseLayout title={`${fullName} — Anurag Tiwari`} heading={c.course} description={`${fullName}, ${t.name}: slides and practice material by Dr. Anurag Tiwari.`}>
   <Crumbs slot="crumbs" trail={[{ label: "Teaching", path: "teaching/" }, { label: t.name, path: `teaching/${t.slug}/` }]} />
-  <p slot="intro">{c.code}{c.about && `. ${c.about}`}</p>
+  <p slot="intro">{[c.code, c.about].filter(Boolean).join(". ")}</p>
   <div class="wrap">
     {units.length === 0 ? (
       <p class="section-intro">Course material will be added here.</p>
@@ -22,7 +29,7 @@ const units = unitsFor(t.slug, c.code);
       <ol class="timeline units">
         {units.map((u) => (
           <li>
-            <span class="when">{u.name}</span>
+            <span class="when">{labelFor(u.name)}</span>
             <div>
               <h2 class="unit-title">{u.title}</h2>
               {lineFor(u.name) && <p class="where">{lineFor(u.name)}</p>}

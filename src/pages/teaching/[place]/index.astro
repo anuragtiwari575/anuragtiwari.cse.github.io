@@ -2,7 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Crumbs from "../../../components/Crumbs.astro";
 import { teaching } from "../../../data/site.js";
-import { url } from "../../../lib.js";
+import { url, courseSlug } from "../../../lib.js";
 
 export const getStaticPaths = () => teaching.map((t) => ({ params: { place: t.slug }, props: { t } }));
 const { t } = Astro.props;
@@ -14,8 +14,8 @@ const { t } = Astro.props;
     <ul class="cards">
       {t.courses.map((c) => (
         <li>
-          <p class="code">{c.code}</p>
-          <h2><a href={url(`teaching/${t.slug}/${c.code.toLowerCase()}/`)}>{c.course}</a></h2>
+          {c.code && <p class="code">{c.code}</p>}
+          <h2><a href={url(`teaching/${t.slug}/${courseSlug(c)}/`)}>{c.course}</a></h2>
           {c.about && <p>{c.about}</p>}
         </li>
       ))}

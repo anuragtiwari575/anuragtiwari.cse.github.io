@@ -14,7 +14,7 @@ const sizeLabel = (bytes) =>
   bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 // "Unit 3 - Regression.pdf" and "CSE304 Module 3 - Regression.pdf" become "Regression"
-const titleOf = (name) => basename(name, extname(name)).replace(/^(\S+ )?(Unit|Module) \d+ - /i, "").replace(/_+/g, " ").trim();
+const titleOf = (name) => basename(name, extname(name)).replace(/^((\S+ )?(Unit|Module)|Lecture) \d+ - /i, "").replace(/_+/g, " ").trim();
 
 const listDir = (dir) =>
   readdirSync(dir, { withFileTypes: true })
@@ -31,7 +31,8 @@ export function unitsFor(place, code) {
     const names = entries.filter((e) => e.isFile()).map((e) => e.name);
     if (names.length) {
       const name = parts.slice(2).join(" / ");
-      const slides = name && names.find((n) => /\.(pdf|pptx?)$/i.test(n));
+      const decks = names.filter((n) => /\.(pdf|pptx?)$/i.test(n));
+      const slides = name && (decks.find((n) => /^Lecture/i.test(n)) || decks[0]);
       const title = slides ? titleOf(slides) : name || "General";
       const files = names.map((n) => {
         const type = extname(n).slice(1).toUpperCase();
@@ -42,7 +43,9 @@ export function unitsFor(place, code) {
           href: url(["files", "teaching", ...parts, n].map(encodePart).join("/"))
         };
       });
-      files.sort((a, b) => (b.label === "Slides") - (a.label === "Slides")); // slides first
+      // Slides first, then practice material, then the rest.
+      const rank = (f) => (f.label === "Slides" ? 0 : /^Practice/i.test(f.label) ? 1 : 2);
+      files.sort((a, b) => rank(a) - rank(b));
       units.push({ name, title, files });
     }
     entries.filter((e) => e.isDirectory()).forEach((e) => walk([...parts, e.name]));

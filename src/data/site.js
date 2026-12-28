@@ -82,7 +82,8 @@ export const awards = [
 // teaching: one entry per institution, in the order shown. Pages are made from it:
 //   /teaching/  ->  /teaching/<slug>/  ->  /teaching/<slug>/<course code>/
 // Institution: slug (used in the address), name, place, when, courses.
-// Course: code and course are required. about: one sentence. units: one line per unit or module, in order.
+// Course: course is required, and code or slug (used in the address and as the folder name). about: one sentence. units: one line per unit or module, in order.
+// For a school or workshop, name the folders by date (2026-12-28/) and give units as { "2026-12-28": "..." }.
 // Files: put them in public/files/teaching/<slug>/<code>/Unit 1/, Unit 2/ and so on (or Module 1/). Every file there
 // appears on the course page at the next build. Anything placed there is public.
 export const teaching = [
@@ -166,6 +167,14 @@ export const teaching = [
     place: "New Delhi",
     when: "2026 – now",
     courses: [
+      {
+        slug: "winter-school-2027",
+        course: "Winter School 2027",
+        about: "Foundations of Data Science and Intelligent Analytics. The material of each session, by date.",
+        units: {
+          "2026-12-28": "Lecture 1, a practice set of twelve case studies, and a brainstorming session on the confusion matrix"
+        }
+      },
       {
         code: "CSE304",
         course: "Full Stack Development",
