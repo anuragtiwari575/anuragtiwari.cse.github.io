@@ -177,7 +177,8 @@ export const teaching = [
         course: "Winter School 2027",
         about: "Foundations of Data Science and Intelligent Analytics. The material of each session, by date.",
         units: {
-          "2026-12-28": "Lecture 1, a practice set of twelve case studies, and a brainstorming session on the confusion matrix"
+          "2026-12-28": "Lecture 1, a practice set of twelve case studies, and a brainstorming session on the confusion matrix",
+          "2026-12-29": "Lecture 2: how Python works inside, with a practice notebook, data structure programs, and a practice exercise of 25 questions. Try the questions first, then open the solutions"
         }
       },
       {
