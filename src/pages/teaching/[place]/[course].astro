@@ -37,6 +37,9 @@ const units = unitsFor(t.slug, courseFolder(c));
                 {u.files.map((f) => (
                   <li><a href={f.href}>{f.label}</a> <span class="file-meta">{[f.type, f.size].filter(Boolean).join(", ")}</span><span class="file-meta" data-downloads={fileKey(f.href)} hidden></span></li>
                 ))}
+                {(c.links?.[u.name] ?? []).map((l) => (
+                  <li><a href={l.href}>{l.label}</a> <span class="file-meta">{l.type}</span></li>
+                ))}
               </ul>
             </div>
           </li>
