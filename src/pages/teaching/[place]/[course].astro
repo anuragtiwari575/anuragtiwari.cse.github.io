@@ -17,7 +17,12 @@ const labelFor = (name) =>
     ? new Date(name).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     : name;
 const fullName = c.code ? `${c.course} (${c.code})` : c.course;
-const units = unitsFor(t.slug, courseFolder(c));
+const folders = unitsFor(t.slug, courseFolder(c));
+// A session that has links but no files yet is listed too; its title changes to that of the slides once they are added.
+const linkOnly = Object.keys(c.links ?? {})
+  .filter((name) => !folders.some((u) => u.name === name))
+  .map((name) => ({ name, title: "Class session", files: [] }));
+const units = linkOnly.length ? [...folders, ...linkOnly].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })) : folders;
 ---
 <BaseLayout title={`${fullName} — Anurag Tiwari`} heading={c.course} description={`${fullName}, ${t.name}: slides and practice material by Dr. Anurag Tiwari.`}>
   <Crumbs slot="crumbs" trail={[{ label: "Teaching", path: "teaching/" }, { label: t.name, path: `teaching/${t.slug}/` }]} />

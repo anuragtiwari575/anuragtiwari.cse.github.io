@@ -182,7 +182,8 @@ export const teaching = [
         },
         // Links shown after the files of a session, for example a recording that is too large for this repository.
         links: {
-          "2026-12-29": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/1qLVtYNa0-9HH3S_WHlqqaIEieA-m-uhL/view" }]
+          "2026-12-29": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/1qLVtYNa0-9HH3S_WHlqqaIEieA-m-uhL/view" }],
+          "2026-12-30": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/1mKJstB9Bm5PrkbPeyIK9iCPX44YijCvi/view" }]
         }
       },
       {
