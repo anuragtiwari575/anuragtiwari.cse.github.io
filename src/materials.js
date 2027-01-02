@@ -32,14 +32,15 @@ export function unitsFor(place, code) {
     if (names.length) {
       const name = parts.slice(2).join(" / ");
       const decks = names.filter((n) => /\.(pdf|pptx?)$/i.test(n));
-      // A folder "For all sessions" holds reference files, not a lecture: each file is listed by its own name.
-      const reference = name === "For all sessions";
-      const slides = name && !reference && (decks.find((n) => /^Lecture/i.test(n)) || decks[0]);
-      const title = reference ? "Reference material" : slides ? titleOf(slides) : name || "General";
+      const lecture = decks.find((n) => /^Lecture/i.test(n));
+      const slides = name && (lecture || decks[0]);
+      const title = slides ? titleOf(slides) : name || "General";
+      // A dated session without a "Lecture ..." file has no slides: its files keep their own names.
+      const hasSlides = lecture || !/^\d{4}-\d{2}-\d{2}$/.test(name);
       const files = names.map((n) => {
         const type = extname(n).slice(1).toUpperCase();
         return {
-          label: titleOf(n) === title ? "Slides" : titleOf(n),
+          label: hasSlides && titleOf(n) === title ? "Slides" : titleOf(n),
           type: TYPES[type] || type,
           size: sizeLabel(statSync(join(ROOT, ...parts, n)).size),
           href: url(["files", "teaching", ...parts, n].map(encodePart).join("/"))
