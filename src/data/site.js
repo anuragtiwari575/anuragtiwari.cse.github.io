@@ -185,6 +185,7 @@ export const teaching = [
         links: {
           "2026-12-29": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/1qLVtYNa0-9HH3S_WHlqqaIEieA-m-uhL/view" }],
           "2026-12-30": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/1mKJstB9Bm5PrkbPeyIK9iCPX44YijCvi/view" }],
+          "2026-12-31": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/11-Zk_LI0J-6IoF6_WyTtjy30n0zCxh5i/view" }],
           "2027-01-01": [{ label: "Class recording", type: "Video", href: "https://drive.google.com/file/d/16DPy6HbTm2QRiduylsu6bc--ZnVfaboa/view" }]
         }
       },
